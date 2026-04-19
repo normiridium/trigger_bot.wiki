@@ -8,6 +8,20 @@ SPOTIPY_CLIENT_ID=
 SPOTIPY_CLIENT_SECRET=
 ```
 
+## Где брать ключи
+- `OPENAI_API_KEY`
+  - где получить: OpenAI Platform -> API Keys
+  - ссылка: `https://platform.openai.com/api-keys`
+- `SERPAPI_KEY`
+  - где получить: SerpApi Dashboard -> API Key
+  - ссылка: `https://serpapi.com/dashboard`
+- `SPOTIPY_CLIENT_SECRET`
+  - где получить: Spotify for Developers -> твой app -> Settings -> `Client secret`
+  - ссылка: `https://developer.spotify.com/dashboard`
+- `OWNER_ID`
+  - это Telegram user id владельца бота (твой числовой ID)
+  - как получить: напиши боту `@userinfobot` или `@getmyid_bot`, скопируй `id` в `.env`
+
 ## Доступы/чаты
 ```env
 OWNER_ID=
