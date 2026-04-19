@@ -18,6 +18,7 @@
 
 ## Админка
 - [Web Admin](Web-Admin)
+- [Emoji и стикеры](Emoji-and-Sticker-Guide)
 - [Импорт/экспорт триггеров](Import-and-Export)
 
 ## Отладка

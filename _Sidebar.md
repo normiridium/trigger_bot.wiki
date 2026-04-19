@@ -8,6 +8,7 @@
 - [Media Download](Media-Download)
 - [Ограничения и качество](Media-Limits-and-Quality)
 - [Web Admin](Web-Admin)
+- [Emoji и стикеры](Emoji-and-Sticker-Guide)
 - [Импорт и экспорт](Import-and-Export)
 - [Логи и диагностика](Logs-and-Debug)
 - [FAQ](FAQ)
