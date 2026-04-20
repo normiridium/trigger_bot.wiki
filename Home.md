@@ -10,6 +10,7 @@
 ## Работа с триггерами
 - [Триггеры и режимы](Triggers-and-Modes)
 - [Типы действий](Action-Types)
+- [Теги и функции шаблонов](Template-Tags-and-Functions)
 - [Сквозная реакция (pass_through)](Pass-Through-Mode)
 
 ## Медиа

@@ -4,6 +4,7 @@
 - [Переменные окружения](Environment-Variables)
 - [Триггеры и режимы](Triggers-and-Modes)
 - [Типы действий](Action-Types)
+- [Теги и функции шаблонов](Template-Tags-and-Functions)
 - [Сквозная реакция](Pass-Through-Mode)
 - [Media Download](Media-Download)
 - [Ограничения и качество](Media-Limits-and-Quality)
