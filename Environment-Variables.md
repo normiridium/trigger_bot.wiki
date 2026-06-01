@@ -49,6 +49,8 @@
 Подробнее: [Музыка и VK](Music-and-VK).
 
 ## Медиа
+- `TRIGGER_BOT_TMP_DIR` — общий runtime tmp/cache корень бота. Рекомендуется задавать явно, например `/home/appuser/trigger_admin_bot/var/tmp`, чтобы временные файлы не разлетались по системному `/tmp`.
+- `TRIGGER_BOT_TMP_CLEAN_ON_START`, `TRIGGER_BOT_TMP_MAX_AGE_SEC` — безопасная очистка старых bot-tmp файлов при старте. Чистятся только известные префиксы бота; минимум TTL — 1 час.
 - `AUDIO_FORMAT`, `AUDIO_QUALITY` — общий аудиоформат и качество.
 - `MEDIA_DOWNLOAD_INTERACTIVE` — кнопки выбора формата.
 - `MEDIA_DOWNLOAD_WORKERS`, `MEDIA_DOWNLOAD_QUEUE` — очередь скачивания.
@@ -66,7 +68,7 @@
 - `VOICE_TRANSCRIPTION_ENABLED` — авто-транскрибация voice для trigger matching.
 - `VOICE_TRANSLATE_PROVIDER` — провайдер перевода.
 - `VOICE_TRANSLATE_SRCLANG`, `VOICE_TRANSLATE_RESLANG` — исходный и целевой языки VOT.
-- `VOICE_TRANSLATE_TMP_DIR` — tmp/cache директория.
+- `VOICE_TRANSLATE_TMP_DIR` — tmp/cache директория voice translate; если пусто, используется `TRIGGER_BOT_TMP_DIR/voice`.
 - `VOICE_TRANSLATE_CACHE_TTL_SEC`, `VOICE_TRANSLATE_TMP_MAX_AGE_SEC` — TTL.
 - `VOICE_TRANSLATE_TIMEOUT_SEC` — общий таймаут.
 - `VOICE_TRANSLATE_WORKERS`, `VOICE_TRANSLATE_QUEUE` — очередь.

@@ -16,6 +16,18 @@ cd /home/appuser/trigger_admin_bot
 - `MongoDB` — основное хранилище триггеров, шаблонов, настроек, кешей.
 - `curl`, `ca-certificates` — сетевые проверки и загрузки.
 
+`install_deps.sh` по умолчанию ставит системные пакеты из `apt` и обновляет `yt-dlp` из официального GitHub release. Опциональные режимы:
+
+```bash
+INSTALL_MONGODB=1 ./scripts/install_deps.sh
+INSTALL_NODESOURCE=1 NODE_MAJOR=22 ./scripts/install_deps.sh
+INSTALL_VOT_CLI=1 ./scripts/install_deps.sh
+```
+
+- `INSTALL_MONGODB=1` добавляет официальный MongoDB apt repository и запускает `mongod`.
+- `INSTALL_NODESOURCE=1` нужен, если distro Node.js слишком старый для VOT CLI.
+- `INSTALL_VOT_CLI=1` ставит `vot-cli` глобально через npm; нужен Node.js 18+.
+
 Для `.tgs` preview в админке нужен `lottie_to_webp` или `lottie_to_webp.sh` в `PATH`.
 
 ## Настройка `.env`

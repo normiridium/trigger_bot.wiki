@@ -25,7 +25,7 @@
 - `VOICE_TRANSLATE_PROVIDER` — провайдер.
 - `VOICE_TRANSLATE_SRCLANG` — язык исходной речи, например `en`.
 - `VOICE_TRANSLATE_RESLANG` — язык результата, например `ru`.
-- `VOICE_TRANSLATE_TMP_DIR` — tmp/cache директория.
+- `VOICE_TRANSLATE_TMP_DIR` — tmp/cache директория; если пусто, используется `TRIGGER_BOT_TMP_DIR/voice`.
 - `VOICE_TRANSLATE_CACHE_TTL_SEC` — TTL кеша.
 - `VOICE_TRANSLATE_TMP_MAX_AGE_SEC` — очистка tmp.
 - `VOICE_TRANSLATE_TIMEOUT_SEC` — общий таймаут.
@@ -40,9 +40,9 @@
 `TELEGRAM_BOT_FILE_ENDPOINT` влияет на скачивание файлов Telegram. Если ссылка должна быть доступна OpenAI/внешним сервисам, не используйте `127.0.0.1`.
 
 ## Кеш
-Кеш результатов хранится в MongoDB и файлах в `VOICE_TRANSLATE_TMP_DIR`. Старый JSON-index ключ не нужен в новых установках.
+Кеш результатов хранится в MongoDB и файлах в `VOICE_TRANSLATE_TMP_DIR`. Если `VOICE_TRANSLATE_TMP_DIR` пустой, файлы кладутся в `TRIGGER_BOT_TMP_DIR/voice`. Старый JSON-index ключ не нужен в новых установках.
 
 ## Частые проблемы
 - “Не удалось выполнить голосовой перевод” — смотрите journal, обычно проблема в CLI, endpoint Telegram file, размере файла или таймауте.
 - Нет реакции на voice как trigger — проверьте `VOICE_TRANSCRIPTION_ENABLED=true` и модель `AUDIO_TRANSCRIPTION_MODEL`.
-- Share-ссылка не открывается — проверьте `VOICE_TRANSLATE_PUBLIC_BASE_URL`, reverse-proxy и `WEB_STATIC_DIR`.
+- Share-ссылка не открывается — проверьте `VOICE_TRANSLATE_PUBLIC_BASE_URL`, reverse-proxy и tmp-директорию (`VOICE_TRANSLATE_TMP_DIR` или `TRIGGER_BOT_TMP_DIR/voice`).
