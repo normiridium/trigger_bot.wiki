@@ -1,34 +1,84 @@
 # Установка и запуск
 
 ## Зависимости
+Рекомендуемый путь:
+
 ```bash
-sudo apt-get update -y && sudo apt-get install -y ffmpeg yt-dlp
+cd /home/appuser/trigger_admin_bot
+./scripts/install_deps.sh
 ```
 
-Дополнительно для анимированных превью emoji/sticker в админке:
-- `lottie_to_webp` (или `lottie_to_webp.sh`) в `PATH`
+Базово нужны:
+- `ffmpeg`, `ffprobe` — аудио/видео конвертация, извлечение дорожек, проверки контейнеров.
+- `webp` (`img2webp`) — стикеры и превью.
+- `yt-dlp` — YouTube, Instagram, Pinterest, SoundCloud, VK video, X и похожие источники.
+- `nodejs` + `npm` — часть YouTube/VOT/voice-translate сценариев.
+- `MongoDB` — основное хранилище триггеров, шаблонов, настроек, кешей.
+- `curl`, `ca-certificates` — сетевые проверки и загрузки.
+
+Для `.tgs` preview в админке нужен `lottie_to_webp` или `lottie_to_webp.sh` в `PATH`.
+
+## Настройка `.env`
+
+```bash
+cd /home/appuser/trigger_admin_bot
+cp .env.example .env
+sudoedit .env
+chmod 600 .env
+```
+
+Минимально:
+- `TELEGRAM_BOT_TOKEN`
+- `MONGO_URI`
+- `OPENAI_API_KEY`, если нужны GPT-функции
 
 ## Сборка
+
 ```bash
-cd /home/faline/trigger_admin_bot
+cd /home/appuser/trigger_admin_bot
 /usr/local/go/bin/go build -o trigger_admin_bot .
 ```
 
-## Запуск вручную
+Для слабой VPS:
+
 ```bash
-cd /home/faline/trigger_admin_bot
+make build-safe
+```
+
+`build-safe` снижает параллелизм Go-сборки, чтобы не убить сервер по RAM/CPU.
+
+## Ручной запуск
+
+```bash
+cd /home/appuser/trigger_admin_bot
 set -a && source .env && set +a
 ./trigger_admin_bot
 ```
 
-## Запуск через systemd
+## systemd
+
+В репозитории есть пример `bot.service.example`. Его копируют в реальный unit и правят пути/пользователя:
+
 ```bash
-sudo systemctl restart trigger-admin-bot.service
-sudo systemctl status trigger-admin-bot.service --no-pager
+sudo cp bot.service.example /etc/systemd/system/trigger-admin-bot.service
+sudoedit /etc/systemd/system/trigger-admin-bot.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now trigger-admin-bot.service
+systemctl status trigger-admin-bot.service --no-pager -n 50
 ```
 
-## Тесты
+На рабочем сервере имя сервиса обычно `trigger-admin-bot.service`.
+
+## Проверки
+
 ```bash
-cd /home/faline/trigger_admin_bot
+cd /home/appuser/trigger_admin_bot
+make preflight
 /usr/local/go/bin/go test ./...
+```
+
+Если машина слабая:
+
+```bash
+make test-safe
 ```

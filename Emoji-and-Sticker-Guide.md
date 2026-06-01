@@ -1,57 +1,57 @@
-# Emoji и стикеры: как пользоваться
+# Emoji, GIF и стикеры
 
-## 1) Кастомные emoji (`/emojiid`)
+## Custom emoji
+Команды:
+- `/emojiid`
+- `/emoji_id`
 
-### Как получить код
-1. Отправь боту сообщение с кастомным Telegram-emoji.
-2. В том же чате отправь команду `/emojiid`.
-3. Бот вернёт готовый фрагмент:
+Как получить:
+1. Отправьте custom emoji боту.
+2. Отправьте `/emojiid`.
+3. Бот вернёт HTML:
 
 ```html
 <tg-emoji emoji-id="1234567890">🙂</tg-emoji>
 ```
 
-### Как вставить в триггер
-- В `action_type=send` (или в GPT-шаблон) вставь этот тег в `response_text`.
-- Пример:
+Этот фрагмент можно вставлять в `send`, caption, progress bar и некоторые HTML-сообщения.
+
+## Стикеры
+Команды:
+- `/stickerid`
+- `/sticker_id`
+
+Для `send_sticker` в `response_text` нужен:
 
 ```text
-{{message}}
-<tg-emoji emoji-id="1234567890">🙂</tg-emoji>
+file_id
 ```
 
-### В админке
-- В редакторе ответа есть helper эмодзи-набора.
-- Если курсор стоит на `tg-emoji`-коде, helper подгружает эмодзи из этого набора.
-
-## 2) Стикеры (`/stickerid`)
-
-### Как получить код
-1. Отправь боту нужный стикер.
-2. В том же чате отправь `/stickerid`.
-3. Бот вернёт код формата:
+или рекомендуемый вариант:
 
 ```text
-<file_id>:<set_id>
+file_id:set_name
 ```
 
-Пример:
-```text
-CAACAgIAAxkBAAM...:Nokotanfx
-```
+`<tg-emoji>` не является стикером и в `send_sticker` не сработает.
 
-### Как сделать триггер-ответ стикером
-- Поставь `action_type=send_sticker`.
-- В `response_text` вставь код из `/stickerid`.
-- Допустимы форматы:
-  - `file_id:set_id` (рекомендуется)
-  - только `file_id`
+## GIF / animation
+Команды:
+- `/gifid`
+- `/gif_id`
 
-### Важно
-- `send_sticker` не использует HTML-теги, туда нужен именно код стикера.
-- Для стикер-реакций удобно включать `pass_through`, чтобы стикер отправлялся поверх основного ответа.
+Используйте для получения ID animation/GIF и подписи.
 
-## 3) Частые ошибки
-- Пустой `response_text` у `send_sticker` -> стикер не отправится.
-- Вставлен `<tg-emoji ...>` в `send_sticker` -> не сработает (это не file_id).
-- Используется обычный Unicode emoji вместо Telegram custom emoji -> `/emojiid` не даст `emoji-id`.
+## Quote stickers
+- `/q` — сделать quote-стикер из reply.
+- `/q 3` — взять несколько сообщений.
+- `/qs` — alias.
+- `/qd` — удалить стикер из стикерпака бота.
+
+Ключи:
+- `QS_HISTORY_MAX_MESSAGES`
+- `QS_SESSION_TTL_SEC`
+- `QUOTE_API_URI`
+
+## `.tgs` preview в админке
+Для превью анимированных стикеров нужен `lottie_to_webp` или `lottie_to_webp.sh` в `PATH`.
