@@ -25,6 +25,12 @@
 - SoundCloud уходит в аудио-сценарий.
 - Coub может собирать loop и работать с видео/аудио.
 - X/Twitter имеет отдельную подпись/иконку.
+- Instagram-карусель (пост из нескольких фото) уходит альбомом `sendMediaGroup`: клиент показывает его как галерею/слайдер с пролистыванием. Подпись первого фото — заголовок поста + счётчик «N фото»; больше 10 фото → несколько альбомов подряд (лимит Telegram 10 элементов). Карусели с видео внутри и одиночные фото идут прежним одиночным путём.
+
+## Instagram карусели
+- Определение сета: `yt-dlp --ignore-no-formats-error --dump-single-json`; если пост отдаёт плейлист из 2+ элементов без video-форматов — это фотосет.
+- Скачивание: `yt-dlp --ignore-no-formats-error --skip-download --write-thumbnail -o "%(autonumber)03d.%(ext)s"` — по одному full-size изображению на элемент карусели, порядок сохраняется нумерацией.
+- Отправка: `splitMediaGroupChunks` (по 10) + `sendPhotoAlbumFromFiles`; временный каталог удаляется после отправки. Лог: `media instagram album` / `send photo album chunk ok`.
 
 ## Ключи
 - `MEDIA_DOWNLOAD_INTERACTIVE`
